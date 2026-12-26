@@ -1,0 +1,18 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "font:copy": {
+      "dependsOn": ["^build"],
+      "inputs": ["scripts/copy-font.ts"],
+      "outputs": ["public/fonts/*.woff2", "public/fonts/*.ttf"]
+    },
+    "dev": {
+      "dependsOn": ["font:copy"]
+    },
+    "build": {
+      "dependsOn": ["font:copy", "typecheck"],
+      "inputs": ["$TURBO_DEFAULT$", "!docs/**", "!README.md"]
+    }
+  }
+}

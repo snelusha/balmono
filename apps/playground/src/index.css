@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo";
+
+@font-face {
+  font-family: "BalMono";
+  src: url("/fonts/BalMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Archivo Variable", sans-serif;
+  --font-code: "BalMono", monospace;
+  --color-ink: #14201f;
+  --color-soft: #5a6664;
+  --color-line: #e5e9e8;
+  --color-track: #f3f5f4;
+  --spacing-gutter: clamp(14px, 1.9vw, 24px);
+  --container-page: 1280px;
+}
+
+@layer base {
+  html {
+    @apply bg-white text-ink;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply text-[17px];
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: none;
+  }
+}
+
+@utility code-plain {
+  font-family: var(--font-code);
+  font-variation-settings: "THME" 0;
+}
