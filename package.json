@@ -1,0 +1,30 @@
+{
+  "name": "balmono",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "preview": "turbo preview",
+    "test": "turbo test",
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check",
+    "lint": "bun lint",
+    "typecheck": "turbo typecheck",
+    "check": "turbo fmt:check lint typecheck test build",
+    "font:build": "turbo build --filter=@balmono/font",
+    "font:test": "turbo test --filter=@balmono/font"
+  },
+  "devDependencies": {
+    "turbo": "^2.8.6"
+  }
+}

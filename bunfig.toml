@@ -1,0 +1,12 @@
+[fmt]
+semi = false
+trailingComma = "es5"
+sortImports = true
+ignorePatterns = ["packages/font/vendor/"]
+
+[fmt.sortTailwindcss]
+stylesheet = "./apps/playground/src/index.css"
+functions = ["cn", "cva"]
+
+[lint]
+ignorePatterns = ["packages/font/vendor/"]

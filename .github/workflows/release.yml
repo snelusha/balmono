@@ -1,0 +1,25 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.14.0"
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun scripts/check-release-version.ts ${{ github.ref_name }}
+      - run: bun run font:build
+      - run: bun scripts/package-release.ts --input packages/font/dist --output release
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*

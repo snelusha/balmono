@@ -1,0 +1,52 @@
+# BalMono
+
+Ballerina syntax, baked into a font.
+
+BalMono is a monospace font that highlights [Ballerina](https://ballerina.io) code by itself. The colors come from rules inside the font, so there is no JavaScript to run and no markup to add. It even works in a plain `<textarea>`.
+
+## Use it
+
+Download `BalMono-Regular.woff2` from the [releases page](https://github.com/snelusha/balmono/releases), save it next to your stylesheet and add:
+
+```css
+@font-face {
+  font-family: "BalMono";
+  src: url("./BalMono-Regular.woff2");
+}
+
+textarea,
+pre,
+code {
+  font-family: "BalMono", monospace;
+  font-variation-settings: "THME" 1;
+  font-palette: light;
+}
+```
+
+| Setting        | Values                                                      |
+| -------------- | ----------------------------------------------------------- |
+| `THME`         | `1` for GitHub colors (default), `0` for no highlighting    |
+| `font-palette` | `light` or `dark`; set a matching background and text color |
+
+## Limitations
+
+- It colors code but doesn't check it, so a typo can still look right.
+- Each line is colored on its own, so string templates that span several lines can lose their color.
+- Characters outside basic ASCII can cut off the color of the string or comment around them.
+
+## Development
+
+You need [Bun](https://bun.com) 1.5 and [uv](https://docs.astral.sh/uv/), which installs Python for you.
+
+```sh
+bun install
+bun run dev
+```
+
+The font is in `packages/font` and the site is in `apps/playground`.
+
+## License
+
+The font is licensed under the [SIL Open Font License 1.1](packages/font/vendor/openmono/OFL.txt), and the source code under [MIT](LICENSE).
+
+BalMono is based on [OpenMono](https://github.com/anomalyco/openmono), which is built on [Iosevka](https://github.com/be5invis/Iosevka).

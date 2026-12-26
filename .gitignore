@@ -1,0 +1,14 @@
+node_modules/
+**/dist/
+apps/playground/public/fonts/*.woff2
+apps/playground/public/fonts/*.ttf
+.turbo/
+.vite/
+**/.pytest_cache/
+packages/font/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.log
+*.local
+.DS_Store
