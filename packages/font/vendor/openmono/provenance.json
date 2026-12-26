@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/anomalyco/openmono",
+  "revision": "48620a383f080adc2c541dedcb052a36143f2c1b",
+  "sourceUrl": "https://raw.githubusercontent.com/anomalyco/openmono/48620a383f080adc2c541dedcb052a36143f2c1b/fonts/OpenMono/ttf/OpenMono-Regular.ttf",
+  "sha256": "bbda8a0991d8b6383c5c47dd4b77dbe7520bc8ccb4cf053958222bca2421be5b",
+  "family": "OpenMono",
+  "attribution": "BalMono is a modified derivative of OpenMono."
+}
