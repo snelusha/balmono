@@ -11,8 +11,7 @@ type PlaygroundProps = {
   onSettings: (settings: FontSettings) => void
 }
 
-export function Playground(props: PlaygroundProps) {
-  const { settings, onSettings } = props
+export function Playground({ settings, onSettings }: PlaygroundProps) {
   const [code, setCode] = useState(example.code)
 
   return (
