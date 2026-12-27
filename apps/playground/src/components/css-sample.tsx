@@ -56,11 +56,12 @@ type CopyButtonProps = {
   tokens: Token[]
   label: string
   source: "settings" | "usage"
+  event?: "css_copied" | "prompt_copied"
   iconOnly?: boolean
 }
 
 export function CopyButton(props: CopyButtonProps) {
-  const { tokens, label, source, iconOnly } = props
+  const { tokens, label, source, event = "css_copied", iconOnly } = props
   const [result, setResult] = useState<"Copied" | "Couldn't copy" | null>(null)
 
   useEffect(() => {
@@ -73,7 +74,7 @@ export function CopyButton(props: CopyButtonProps) {
     try {
       await navigator.clipboard.writeText(toText(tokens))
       setResult("Copied")
-      track("css_copied", { source })
+      track(event, { source })
     } catch {
       setResult("Couldn't copy")
     }
@@ -109,9 +110,18 @@ export function CopyButton(props: CopyButtonProps) {
     <Button
       variant="link"
       onClick={copy}
-      className="text-[14px] font-semibold pointer-coarse:h-11"
+      className="code-plain text-[14px] uppercase pointer-coarse:h-11"
     >
-      <span aria-live="polite">{result ?? label}</span>
+      <span aria-hidden>[</span>
+      <span aria-live="polite">
+        {result ?? (
+          <>
+            <span className="sr-only">Copy </span>
+            {label}
+          </>
+        )}
+      </span>
+      <span aria-hidden>]</span>
     </Button>
   )
 }

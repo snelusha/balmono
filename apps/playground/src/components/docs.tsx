@@ -5,7 +5,7 @@ import { CopyButton, CssSample } from "@/components/css-sample"
 import { DownloadLink } from "@/components/links"
 import { site } from "@/content"
 import { type FontSettings, THEMES } from "@/lib/palettes"
-import { toText, usageCss } from "@/lib/usage-css"
+import { agentPrompt, toText, usageCss } from "@/lib/usage-css"
 
 const LAST_THEME = Math.max(...Object.values(THEMES).map(({ axis }) => axis))
 
@@ -44,6 +44,7 @@ function Note({ title, children }: { title: string; children: ReactNode }) {
 
 function Usage({ settings }: { settings: FontSettings }) {
   const css = usageCss(settings)
+  const prompt = agentPrompt(settings)
 
   return (
     <div className={SECTION}>
@@ -70,16 +71,30 @@ function Usage({ settings }: { settings: FontSettings }) {
           <Code>font-palette</Code>, or change single colors with{" "}
           <Code>@font-palette-values</Code>.
         </p>
+        <p>
+          Using a coding agent? Copy the prompt, which includes these settings,
+          and paste it in. Or install the skill with{" "}
+          <Code>{site.agent.install}</Code>.
+        </p>
       </div>
       <div className="min-w-0 self-start border border-line">
         <div className="flex min-h-11 items-center justify-between gap-4 border-b border-line px-gutter text-[15px]">
           <span className="font-medium">style.css</span>
-          <CopyButton
-            key={toText(css)}
-            tokens={css}
-            label="Copy CSS"
-            source="usage"
-          />
+          <div className="flex items-center gap-4">
+            <CopyButton
+              key={prompt}
+              tokens={[prompt]}
+              label="Prompt"
+              source="usage"
+              event="prompt_copied"
+            />
+            <CopyButton
+              key={toText(css)}
+              tokens={css}
+              label="CSS"
+              source="usage"
+            />
+          </div>
         </div>
         <CssSample
           tokens={css}
@@ -148,8 +163,8 @@ export function Footer() {
             @{site.author.name}
           </a>
         </span>
-        <span className="flex items-center gap-4">
-          Download
+        <span className="flex items-center gap-4 code-plain">
+          <span className="uppercase">Download</span>
           {site.downloads.map((download) => (
             <DownloadLink key={download.format} {...download} />
           ))}

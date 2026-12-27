@@ -1,3 +1,4 @@
+import { site } from "@/content"
 import { type FontSettings, THEMES } from "@/lib/palettes"
 
 export type Tone = "rule" | "property" | "string" | "selector"
@@ -20,6 +21,9 @@ export function settingsCss(
     ? axis
     : [...axis, "\n", ["property", "font-palette"], `: ${palette};`]
 }
+
+export const agentPrompt = (settings: FontSettings) =>
+  `${site.agent.prompt}\n\nUse these settings:\n${toText(settingsCss(settings))}`
 
 export function usageCss(settings: FontSettings): Token[] {
   return [
