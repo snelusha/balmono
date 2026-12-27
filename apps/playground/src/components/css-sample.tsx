@@ -1,3 +1,4 @@
+import { track } from "@databuddy/sdk"
 import {
   Cancel01Icon,
   Copy01Icon,
@@ -54,10 +55,12 @@ const ICONS = {
 type CopyButtonProps = {
   tokens: Token[]
   label: string
+  source: "settings" | "usage"
   iconOnly?: boolean
 }
 
-export function CopyButton({ tokens, label, iconOnly }: CopyButtonProps) {
+export function CopyButton(props: CopyButtonProps) {
+  const { tokens, label, source, iconOnly } = props
   const [result, setResult] = useState<"Copied" | "Couldn't copy" | null>(null)
 
   useEffect(() => {
@@ -70,6 +73,7 @@ export function CopyButton({ tokens, label, iconOnly }: CopyButtonProps) {
     try {
       await navigator.clipboard.writeText(toText(tokens))
       setResult("Copied")
+      track("css_copied", { source })
     } catch {
       setResult("Couldn't copy")
     }
