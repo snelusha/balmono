@@ -39,8 +39,8 @@ export function Hero() {
         </h1>
       </div>
 
-      {blocks.map((block) => (
-        <ColorBlock key={block.label} block={block} />
+      {blocks.map((block, i) => (
+        <ColorBlock key={block.label} block={block} index={i} />
       ))}
 
       <div className="@container flex flex-col">

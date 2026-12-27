@@ -16,32 +16,38 @@ export const blocks: Block[] = [
     label: "Strings",
     text: '"a"',
     color: "#ff5a1f",
+    motion: "part",
   },
   {
     label: "Numbers",
     text: "42",
     color: "#ffd23f",
+    motion: "roll",
   },
   {
     label: "Keywords",
     text: "function",
     color: "#0a6b68",
+    motion: "roll",
     wide: true,
   },
   {
     label: "Comments",
     text: "//",
     color: "#14201f",
+    motion: "lean",
   },
   {
     label: "Types",
     text: "int",
     color: "#1f55c4",
+    motion: "roll",
   },
   {
     label: "Functions",
     text: "()",
     color: "#ffb3d1",
+    motion: "part",
   },
 ]
 

@@ -1,7 +1,10 @@
+export type BlockMotion = "roll" | "part" | "lean"
+
 export type Block = {
   label: string
   text: string
   color: `#${string}`
+  motion: BlockMotion
   wide?: boolean
 }
 
