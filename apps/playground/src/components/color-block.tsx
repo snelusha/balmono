@@ -1,6 +1,6 @@
 import { cn } from "cn"
 import { motion, useReducedMotion, type Variants } from "motion/react"
-import { useState } from "react"
+import { type CSSProperties, useState } from "react"
 
 import { type Block, type BlockMotion, inkFor } from "@/lib/blocks"
 
@@ -45,9 +45,14 @@ function characterVariants(
   }
 }
 
-type ColorBlockProps = { block: Block; index: number }
+type ColorBlockProps = {
+  block: Block
+  index: number
+  /** Overrides how the characters are sized and placed. */
+  glyphStyle?: CSSProperties
+}
 
-export function ColorBlock({ block, index }: ColorBlockProps) {
+export function ColorBlock({ block, index, glyphStyle }: ColorBlockProps) {
   const still = useReducedMotion()
   const [introDone, setIntroDone] = useState(false)
   const characters = [...block.text]
@@ -59,6 +64,7 @@ export function ColorBlock({ block, index }: ColorBlockProps) {
         className="overflow-hidden code-plain leading-[1.16] tracking-[-0.06em] whitespace-nowrap"
         style={{
           fontSize: `min(${block.wide ? "clamp(64px, 10vw, 128px)" : "clamp(64px, 11.5vw, 148px)"}, calc((100cqw - 2 * var(--spacing-gutter)) / ${(characters.length * 0.56).toFixed(2)}))`,
+          ...glyphStyle,
         }}
       >
         {characters.map((character, i) => (
@@ -80,7 +86,7 @@ export function ColorBlock({ block, index }: ColorBlockProps) {
           </motion.span>
         ))}
       </span>
-      <span className="font-semibold">{block.label}</span>
+      <span className="mt-auto font-semibold">{block.label}</span>
     </>
   )
   const faceClass = "absolute inset-0 flex flex-col justify-between p-gutter"

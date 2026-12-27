@@ -1,8 +1,8 @@
 import { track } from "@databuddy/sdk"
 import { ArrowUpRight01Icon, Download01Icon } from "@hugeicons/core-free-icons"
-import { motion } from "motion/react"
 
 import { ColorBlock } from "@/components/color-block"
+import { Headline } from "@/components/headline"
 import { HeroLink } from "@/components/links"
 import { blocks, site } from "@/content"
 
@@ -16,27 +16,7 @@ export function Hero() {
         <span className="text-[22px] leading-tight font-semibold tracking-[-0.03em] select-none">
           {site.name}
         </span>
-        <h1 className="text-[min(12.8vw,84px)] leading-[0.95] font-semibold tracking-tighter min-[701px]:text-[clamp(42px,6.5vw,84px)]">
-          {site.headline.map((line, i) => (
-            <span
-              key={line}
-              className="mb-[-0.14em] block overflow-hidden pb-[0.14em]"
-            >
-              <motion.span
-                className="block"
-                initial={{ y: "112%" }}
-                animate={{ y: "0%" }}
-                transition={{
-                  duration: 1.1,
-                  delay: i * 0.09,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
-                {line}{" "}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
+        <Headline className="text-[min(12.8vw,84px)] leading-[0.95] font-semibold tracking-tighter min-[701px]:text-[clamp(42px,6.5vw,84px)]" />
       </div>
 
       {blocks.map((block, i) => (

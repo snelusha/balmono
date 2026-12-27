@@ -1,0 +1,7 @@
+/* BalMono has no bold, so the byline uses the one from its parent, OpenMono
+   (OFL, see packages/font/vendor/openmono), subset to "Baked by @snelusha". */
+@font-face {
+  font-family: "OpenMono Byline";
+  src: url("./assets/OpenMono-Bold-byline.woff2") format("woff2");
+  font-weight: 700;
+}
