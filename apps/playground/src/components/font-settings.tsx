@@ -84,6 +84,7 @@ export function FontSettingsPanel({
             iconOnly
             tokens={css}
             label="Copy settings"
+            source="settings"
           />
         </div>
       </div>

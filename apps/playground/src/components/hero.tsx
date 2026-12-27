@@ -1,3 +1,4 @@
+import { track } from "@databuddy/sdk"
 import { ArrowUpRight01Icon, Download01Icon } from "@hugeicons/core-free-icons"
 import { motion } from "motion/react"
 
@@ -44,7 +45,13 @@ export function Hero() {
 
       <div className="@container flex flex-col">
         {site.downloads.map(({ format, url }) => (
-          <HeroLink key={format} href={url} icon={Download01Icon} download>
+          <HeroLink
+            key={format}
+            href={url}
+            icon={Download01Icon}
+            download
+            onClick={() => track("font_downloaded", { format, source: "hero" })}
+          >
             Download {format}
           </HeroLink>
         ))}

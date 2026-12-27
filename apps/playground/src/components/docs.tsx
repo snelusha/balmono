@@ -73,7 +73,12 @@ function Usage({ settings }: { settings: FontSettings }) {
       <div className="min-w-0 self-start border border-line">
         <div className="flex min-h-11 items-center justify-between gap-4 border-b border-line px-gutter text-[15px]">
           <span className="font-medium">style.css</span>
-          <CopyButton key={toText(css)} tokens={css} label="Copy CSS" />
+          <CopyButton
+            key={toText(css)}
+            tokens={css}
+            label="Copy CSS"
+            source="usage"
+          />
         </div>
         <CssSample
           tokens={css}

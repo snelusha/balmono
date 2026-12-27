@@ -1,3 +1,4 @@
+import { track } from "@databuddy/sdk"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import { cn } from "cn"
 import type { ReactNode } from "react"
@@ -13,6 +14,7 @@ export function DownloadLink({ format, url }: Download) {
       tabIndex={-1}
       href={url}
       download
+      onClick={() => track("font_downloaded", { format, source: "footer" })}
       aria-label={`Download ${format}`}
       className={cn(buttonVariants({ variant: "link" }), "h-11 font-semibold")}
     >
@@ -25,15 +27,19 @@ type HeroLinkProps = {
   href: string
   icon: IconSvgElement
   download?: boolean
+  onClick?: () => void
   children: ReactNode
 }
 
-export function HeroLink({ href, icon, download, children }: HeroLinkProps) {
+export function HeroLink(props: HeroLinkProps) {
+  const { href, icon, download, onClick, children } = props
+
   return (
     <a
       tabIndex={-1}
       href={href}
       download={download}
+      onClick={onClick}
       className="group relative flex min-h-12 grow items-center justify-between gap-2 border-b border-line px-gutter text-[clamp(16px,8cqw,24px)] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-300 hover:text-white hover:delay-120 motion-reduce:transition-none @min-[260px]:tracking-[-0.03em]"
     >
       <span

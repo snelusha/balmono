@@ -12,6 +12,7 @@
       "name": "@balmono/playground",
       "version": "0.0.1",
       "dependencies": {
+        "@databuddy/sdk": "^3.12.20",
         "@fontsource-variable/archivo": "^6.0.0",
         "@hugeicons/core-free-icons": "^4.5.1",
         "@hugeicons/react": "^1.1.11",
@@ -44,6 +45,8 @@
     "@balmono/font": ["@balmono/font@workspace:packages/font"],
 
     "@balmono/playground": ["@balmono/playground@workspace:apps/playground"],
+
+    "@databuddy/sdk": ["@databuddy/sdk@3.12.20", "", { "peerDependencies": { "next": ">=13", "react": ">=18", "vue": ">=3.5" }, "optionalPeers": ["next", "react", "vue"], "bin": { "databuddy": "dist/sourcemaps/bin.mjs" } }, "sha512-tBdJd38YkfoY3EBg01BL3MLtpTP8BLnUpHNROQe/knlvFdxPivrRbKko6DnvHoUbQggPA4s9R0vc5kkmqXXKMg=="],
 
     "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
 
