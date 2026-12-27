@@ -1,32 +1,13 @@
-import { useLayoutEffect, useRef } from "react"
-
-import {
-  type FontSettings,
-  type Highlight,
-  paletteName,
-  SURFACES,
-  THEMES,
-} from "@/lib/palettes"
+import { type FontSettings, SURFACES, THEMES } from "@/lib/palettes"
 
 type EditorProps = {
   code: string
   onChange: (code: string) => void
   settings: FontSettings
-  highlight: Highlight | null
 }
 
-export function Editor({ code, onChange, settings, highlight }: EditorProps) {
+export function Editor({ code, onChange, settings }: EditorProps) {
   const { theme, palette } = settings
-  const textarea = useRef<HTMLTextAreaElement>(null)
-
-  useLayoutEffect(() => {
-    const element = textarea.current
-    if (!element) return
-    element.style.transition = "none"
-    void getComputedStyle(element).color
-    element.style.transition = ""
-  }, [theme, palette])
-
   const surface = SURFACES[palette]
   const lineCount = code.split("\n").length
   const lines = Array.from({ length: lineCount }, (_, i) => i + 1).join("\n")
@@ -51,7 +32,6 @@ export function Editor({ code, onChange, settings, highlight }: EditorProps) {
           </pre>
           <textarea
             tabIndex={-1}
-            ref={textarea}
             aria-label="Ballerina code, editable"
             value={code}
             onChange={(event) => onChange(event.target.value)}
@@ -60,13 +40,11 @@ export function Editor({ code, onChange, settings, highlight }: EditorProps) {
             autoComplete="off"
             autoCorrect="off"
             wrap="off"
-            className="absolute inset-0 size-full resize-none overflow-hidden p-6 transition-[font-palette,color] duration-500 selection:bg-[#54aeff59] motion-reduce:transition-none"
+            className="absolute inset-0 size-full resize-none overflow-hidden p-6 selection:bg-[#54aeff59]"
             style={{
-              fontPalette: paletteName(palette, highlight),
+              fontPalette: palette,
               fontVariationSettings: `"THME" ${THEMES[theme].axis}`,
-              color: highlight
-                ? `color-mix(in srgb, ${surface.ink} 20%, ${surface.background})`
-                : surface.ink,
+              color: surface.ink,
               caretColor: surface.ink,
             }}
           />

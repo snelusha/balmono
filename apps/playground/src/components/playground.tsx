@@ -4,17 +4,15 @@ import { Editor } from "@/components/editor"
 import { FontSettingsPanel } from "@/components/font-settings"
 import { Button } from "@/components/ui/button"
 import { example } from "@/content"
-import type { FontSettings, Highlight } from "@/lib/palettes"
+import type { FontSettings } from "@/lib/palettes"
 
 type PlaygroundProps = {
   settings: FontSettings
   onSettings: (settings: FontSettings) => void
-  highlight: Highlight | null
-  onEdit: () => void
 }
 
 export function Playground(props: PlaygroundProps) {
-  const { settings, onSettings, highlight, onEdit } = props
+  const { settings, onSettings } = props
   const [code, setCode] = useState(example.code)
 
   return (
@@ -47,15 +45,7 @@ export function Playground(props: PlaygroundProps) {
               </Button>
             )}
           </div>
-          <Editor
-            code={code}
-            onChange={(next) => {
-              setCode(next)
-              onEdit()
-            }}
-            settings={settings}
-            highlight={highlight}
-          />
+          <Editor code={code} onChange={setCode} settings={settings} />
         </div>
         <FontSettingsPanel settings={settings} onChange={onSettings} />
       </div>

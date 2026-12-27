@@ -4,16 +4,15 @@ import { motion } from "motion/react"
 import { ColorBlock } from "@/components/color-block"
 import { HeroLink } from "@/components/links"
 import { blocks, site } from "@/content"
-import type { Highlight } from "@/lib/palettes"
 
-export function Hero({ onPick }: { onPick: (highlight: Highlight) => void }) {
+export function Hero() {
   return (
     <section
       aria-label="What the font colors"
       className="grid grid-flow-dense auto-rows-[minmax(132px,auto)] grid-cols-2 min-[701px]:auto-rows-[minmax(clamp(170px,18.75vw,240px),auto)] min-[701px]:grid-cols-4"
     >
       <div className="col-span-2 flex min-h-65 flex-col justify-between p-gutter min-[701px]:row-span-2">
-        <span className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">
+        <span className="text-[22px] leading-tight font-semibold tracking-[-0.03em] select-none">
           {site.name}
         </span>
         <h1 className="text-[min(12.8vw,84px)] leading-[0.95] font-semibold tracking-tighter min-[701px]:text-[clamp(42px,6.5vw,84px)]">
@@ -39,13 +38,8 @@ export function Hero({ onPick }: { onPick: (highlight: Highlight) => void }) {
         </h1>
       </div>
 
-      {blocks.map((block, i) => (
-        <ColorBlock
-          key={block.label}
-          block={block}
-          index={i}
-          onPick={() => onPick(block.highlight)}
-        />
+      {blocks.map((block) => (
+        <ColorBlock key={block.label} block={block} />
       ))}
 
       <div className="@container flex flex-col">
