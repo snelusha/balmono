@@ -1,3 +1,4 @@
+from functools import cache
 from pathlib import Path
 
 import pytest
@@ -6,6 +7,7 @@ from fontTools.ttLib import TTFont
 
 from balmono.build import FontArtifacts, build_font
 from balmono.config import CONFIG
+from balmono.font_builder import role_glyph
 
 
 @pytest.fixture(scope="module")
@@ -13,9 +15,14 @@ def artifacts(tmp_path_factory: pytest.TempPathFactory) -> FontArtifacts:
     return build_font(CONFIG, tmp_path_factory.mktemp("font"))
 
 
+@cache
+def load(font_path: Path) -> tuple[TTFont, hb.Face]:
+    return TTFont(font_path), hb.Face(font_path.read_bytes())
+
+
 def shape(font_path: Path, text: str, theme: float | None = None) -> tuple[list[str], list[int]]:
-    font = TTFont(font_path)
-    harfbuzz_font = hb.Font(hb.Face(font_path.read_bytes()))
+    font, face = load(font_path)
+    harfbuzz_font = hb.Font(face)
     if theme is not None:
         harfbuzz_font.set_variations({"THME": theme})
     buffer = hb.Buffer()
@@ -38,6 +45,15 @@ def test_font_outputs_and_highlights_ballerina(artifacts: FontArtifacts) -> None
     assert shape_roles(artifacts.ttf, "checkResult") == ["plain"] * 11
     assert shape_roles(artifacts.ttf, "println()") == ["function"] * 7 + ["plain"] * 2
     assert shape_roles(artifacts.ttf, '"return" // check') == ["string"] * 8 + ["plain"] + ["comment"] * 8
+
+
+def test_role_variants_are_colored_and_keep_metrics(artifacts: FontArtifacts) -> None:
+    font = load(artifacts.ttf)[0]
+    glyph = font.getBestCmap()[ord("p")]
+    variant = role_glyph(glyph, "keyword")
+    assert font["COLR"].version == 0
+    assert variant in font["COLR"].ColorLayers
+    assert font["hmtx"][variant] == font["hmtx"][glyph]
 
 
 def test_theme_axis_turns_highlighting_off(artifacts: FontArtifacts) -> None:

@@ -14,7 +14,7 @@ def compile_rules(cmap: dict[int, str]) -> tuple[Rules, str]:
     base = [glyph(character) for character in ASCII]
     features = rules.lines
     features.extend(["languagesystem DFLT dflt;", "languagesystem latn dflt;", f"@base = [{' '.join(base)}];"])
-    for role in ROLES:
+    for role in ("keyword", "accent"):
         features.append(f"@{role} = [{' '.join(role_glyph(name, role) for name in base)}];")
         features.append(f"lookup to_{role} {{ sub @base by @{role}; }} to_{role};")
 

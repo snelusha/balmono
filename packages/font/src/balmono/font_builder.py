@@ -1,8 +1,7 @@
-from copy import deepcopy
-
-from fontTools.colorLib.builder import buildCOLR, buildCPAL
+from fontTools.colorLib.builder import buildCPAL
 from fontTools.otlLib.builder import buildStatTable
 from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables import C_P_A_L_
 from fontTools.ttLib.tables._f_v_a_r import Axis
 
 from balmono.config import BuildConfig
@@ -20,6 +19,16 @@ ROLES = {
 
 def role_glyph(base_glyph: str, role: str) -> str:
     return f"{base_glyph}.balmono.{role}"
+
+
+def build_palettes() -> C_P_A_L_.table_C_P_A_L_:
+    return buildCPAL(
+        [
+            [tuple(int(color[index : index + 2], 16) / 255 for index in (0, 2, 4)) + (1.0,) for color in theme.colors]
+            for theme in THEMES
+        ],
+        paletteTypes=[theme.palette_type for theme in THEMES],
+    )
 
 
 def prepare_font(font: TTFont, config: BuildConfig) -> TTFont:
@@ -73,26 +82,3 @@ def isolate_feature_variations(font: TTFont) -> None:
             alternate = substitution.Feature
             alternate.LookupListIndex = alternate.LookupListIndex[inherited:]
             alternate.LookupCount = len(alternate.LookupListIndex)
-
-
-def add_role_variants(font: TTFont, roles: dict[str, int]) -> None:
-    cmap = font.getBestCmap()
-    base_glyphs = [cmap[codepoint] for codepoint in range(32, 127)]
-    order = list(font.getGlyphOrder())
-    layers = {}
-    for role, palette_index in roles.items():
-        for glyph in base_glyphs:
-            variant = role_glyph(glyph, role)
-            font["glyf"][variant] = deepcopy(font["glyf"][glyph])
-            font["hmtx"][variant] = font["hmtx"][glyph]
-            order.append(variant)
-            layers[variant] = [(glyph, palette_index)]
-    font.setGlyphOrder(order)
-    font["COLR"] = buildCOLR(layers, version=0)
-    font["CPAL"] = buildCPAL(
-        [
-            [tuple(int(color[index : index + 2], 16) / 255 for index in (0, 2, 4)) + (1.0,) for color in theme.colors]
-            for theme in THEMES
-        ],
-        paletteTypes=[theme.palette_type for theme in THEMES],
-    )
