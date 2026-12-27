@@ -32,10 +32,24 @@ Choose a color theme with `THME`, or set it to `0` to turn highlighting off:
 
 Choose a light or dark palette with `font-palette: light` or `font-palette: dark`, or change single colors with `@font-palette-values`.
 
+## Use it with an agent
+
+Install the skill, then ask your coding agent to add BalMono:
+
+```sh
+npx skills add snelusha/balmono
+```
+
+Or paste this prompt, with nothing to install. The copy on the [website](https://balmono.snelusha.dev) also includes the theme and palette you pick there:
+
+```text
+Add the BalMono font to this project for its Ballerina code. Follow the instructions at https://raw.githubusercontent.com/snelusha/balmono/main/skills/balmono/SKILL.md
+```
+
 ## Limitations
 
 - It colors code but doesn't check it, so a typo can still look right.
-- Each line is colored on its own, so string templates that span several lines can lose their color.
+- Each visible line is colored on its own, so string templates that span several lines, and any long line that wraps, can lose their color.
 - Characters outside basic ASCII can cut off the color of the string or comment around them.
 
 ## Development
