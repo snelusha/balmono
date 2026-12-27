@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = BuildConfig(
     output_basename=OUTPUT_BASENAME,
     family_name="BalMono",
-    version="0.1.0",
+    version="0.2.0",
     source_path=ROOT / "vendor" / "openmono" / "OpenMono-Regular.ttf",
     source_sha256="bbda8a0991d8b6383c5c47dd4b77dbe7520bc8ccb4cf053958222bca2421be5b",
 )
