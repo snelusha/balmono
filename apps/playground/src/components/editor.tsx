@@ -1,4 +1,4 @@
-import { type FontSettings, SURFACES, THEMES } from "@/lib/palettes"
+import { type FontSettings, PALETTES, THEMES } from "@/lib/palettes"
 
 type EditorProps = {
   code: string
@@ -8,7 +8,7 @@ type EditorProps = {
 
 export function Editor({ code, onChange, settings }: EditorProps) {
   const { theme, palette } = settings
-  const surface = SURFACES[palette]
+  const { background, ink } = PALETTES[palette]
   const lineCount = code.split("\n").length
   const lines = Array.from({ length: lineCount }, (_, i) => i + 1).join("\n")
 
@@ -16,7 +16,7 @@ export function Editor({ code, onChange, settings }: EditorProps) {
     <div
       tabIndex={-1}
       className="flex grow scrollbar-thin [scrollbar-color:#8b949e_transparent] overflow-x-auto font-code text-[15px] leading-[1.65] pointer-coarse:text-[16px]"
-      style={{ backgroundColor: surface.background, color: surface.ink }}
+      style={{ backgroundColor: background, color: ink }}
     >
       <div className="flex min-w-full shrink-0">
         <pre
@@ -44,8 +44,8 @@ export function Editor({ code, onChange, settings }: EditorProps) {
             style={{
               fontPalette: palette,
               fontVariationSettings: `"THME" ${THEMES[theme].axis}`,
-              color: surface.ink,
-              caretColor: surface.ink,
+              color: ink,
+              caretColor: ink,
             }}
           />
         </div>
