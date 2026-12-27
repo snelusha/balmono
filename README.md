@@ -23,10 +23,14 @@ code {
 }
 ```
 
-| Setting        | Values                                                      |
-| -------------- | ----------------------------------------------------------- |
-| `THME`         | `1` for GitHub colors (default), `0` for no highlighting    |
-| `font-palette` | `light` or `dark`; set a matching background and text color |
+Choose a color theme with `THME`, or set it to `0` to turn highlighting off:
+
+| `THME` | Theme            |
+| ------ | ---------------- |
+| `1`    | GitHub (default) |
+| `2`    | One Dark         |
+
+Choose a light or dark palette with `font-palette: light` or `font-palette: dark`, or change single colors with `@font-palette-values`.
 
 ## Limitations
 

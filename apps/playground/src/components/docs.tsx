@@ -4,8 +4,10 @@ import type { ReactNode } from "react"
 import { CopyButton, CssSample } from "@/components/css-sample"
 import { DownloadLink } from "@/components/links"
 import { site } from "@/content"
-import type { FontSettings } from "@/lib/palettes"
+import { type FontSettings, THEMES } from "@/lib/palettes"
 import { toText, usageCss } from "@/lib/usage-css"
+
+const LAST_THEME = Math.max(...Object.values(THEMES).map(({ axis }) => axis))
 
 const HEADING =
   "text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] text-ink"
@@ -60,13 +62,12 @@ function Usage({ settings }: { settings: FontSettings }) {
           .
         </p>
         <p>
-          Set <Code>THME</Code> to 1 for GitHub colors, or to 0 to turn
-          highlighting off. It defaults to 1.
+          Choose a color theme with <Code>THME</Code> (1–{LAST_THEME}), or set
+          it to 0 to turn highlighting off. It defaults to 1.
         </p>
         <p>
-          Choose <Code>light</Code> or <Code>dark</Code> with{" "}
-          <Code>font-palette</Code>. It only colors the code, so set a matching
-          background and text color yourself. To change single colors, use{" "}
+          Choose a <Code>light</Code> or <Code>dark</Code> palette with{" "}
+          <Code>font-palette</Code>, or change single colors with{" "}
           <Code>@font-palette-values</Code>.
         </p>
       </div>

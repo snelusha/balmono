@@ -7,9 +7,10 @@ from fontTools.colorLib.builder import buildCOLR
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 from balmono.config import BuildConfig, CONFIG
-from balmono.font_builder import ROLES, add_theme_axis, build_palettes, isolate_feature_variations, prepare_font, role_glyph
+from balmono.font_builder import COLORED_ROLES, ROLES, add_theme_axis, build_palettes, isolate_feature_variations, prepare_font, role_glyph, theme_glyph
 from balmono.rules import compile_rules
 from balmono.source import validate_source
+from balmono.themes import THEMES
 
 
 @dataclass(frozen=True)
@@ -23,16 +24,20 @@ def build_font(config: BuildConfig, output_directory: Path) -> FontArtifacts:
     cmap = font.getBestCmap()
     rules, features = compile_rules(cmap)
     base = [cmap[codepoint] for codepoint in range(32, 127)]
-    variants = {role_glyph(name, role): (name, role) for role in ROLES for name in base}
-    variants.update(rules.variants)
+    variants = {role_glyph(name, role): (name, color) for role, color in ROLES.items() for name in base}
+    variants.update({variant: (name, ROLES.get(role)) for variant, (name, role) in rules.variants.items()})
+    # THME=1 uses the role glyphs directly; later themes swap in their own copies.
+    for theme in range(2, len(THEMES) + 1):
+        first_color = (theme - 1) * len(COLORED_ROLES)
+        variants.update({theme_glyph(name, theme, role): (name, first_color + ROLES[role]) for role in COLORED_ROLES for name in base})
     order = list(font.getGlyphOrder())
     layers = {}
-    for variant, (base_glyph, role) in variants.items():
+    for variant, (base_glyph, color) in variants.items():
         font["glyf"][variant] = deepcopy(font["glyf"][base_glyph])
         font["hmtx"][variant] = font["hmtx"][base_glyph]
         order.append(variant)
-        if role != "plain":
-            layers[variant] = [(base_glyph, ROLES[role])]
+        if color is not None:
+            layers[variant] = [(base_glyph, color)]
     font.setGlyphOrder(order)
     font["COLR"] = buildCOLR(layers, version=0)
     font["CPAL"] = build_palettes()

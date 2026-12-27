@@ -1,5 +1,6 @@
 export const THEMES = {
   github: { label: "GitHub", axis: 1 },
+  "one-dark": { label: "One Dark", axis: 2 },
   off: { label: "Off", axis: 0 },
 }
 export const PALETTES = {

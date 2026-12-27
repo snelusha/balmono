@@ -1,4 +1,4 @@
-from fontTools.colorLib.builder import buildCPAL
+from fontTools.colorLib.builder import ColorPaletteType, buildCPAL
 from fontTools.otlLib.builder import buildStatTable
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables import C_P_A_L_
@@ -15,19 +15,29 @@ ROLES = {
     "function": 4,
     "foreground": 0xFFFF,
 }
+COLORED_ROLES = [role for role, index in ROLES.items() if index != 0xFFFF]
 
 
 def role_glyph(base_glyph: str, role: str) -> str:
     return f"{base_glyph}.balmono.{role}"
 
 
+def theme_glyph(base_glyph: str, theme: int, role: str) -> str:
+    return f"{base_glyph}.balmono.theme{theme}.{role}"
+
+
+def rgba(color: str) -> tuple[float, ...]:
+    return (*(channel / 255 for channel in bytes.fromhex(color)), 1.0)
+
+
 def build_palettes() -> C_P_A_L_.table_C_P_A_L_:
+    """One light and one dark palette, each holding every theme's colors in turn."""
     return buildCPAL(
         [
-            [tuple(int(color[index : index + 2], 16) / 255 for index in (0, 2, 4)) + (1.0,) for color in theme.colors]
-            for theme in THEMES
+            [rgba(color) for theme in THEMES for color in theme.light],
+            [rgba(color) for theme in THEMES for color in theme.dark],
         ],
-        paletteTypes=[theme.palette_type for theme in THEMES],
+        paletteTypes=[ColorPaletteType.USABLE_WITH_LIGHT_BACKGROUND, ColorPaletteType.USABLE_WITH_DARK_BACKGROUND],
     )
 
 
@@ -57,7 +67,7 @@ def prepare_font(font: TTFont, config: BuildConfig) -> TTFont:
 def add_theme_axis(font: TTFont) -> None:
     axis = Axis()
     axis.axisTag = "THME"
-    axis.minValue, axis.defaultValue, axis.maxValue = 0, 1, 1
+    axis.minValue, axis.defaultValue, axis.maxValue = 0, 1, len(THEMES)
     axis.axisNameID = font["name"].addMultilingualName({"en": "Syntax theme"}, ttFont=font)
     font["fvar"] = newTable("fvar")
     font["fvar"].axes = [axis]
@@ -66,10 +76,9 @@ def add_theme_axis(font: TTFont) -> None:
     font["gvar"].version = 1
     font["gvar"].reserved = 0
     font["gvar"].variations = {}
-    buildStatTable(
-        font,
-        [{"tag": "THME", "name": "Syntax theme", "values": [{"value": 0, "name": "Off"}, {"value": 1, "name": "GitHub", "flags": 0x2}]}],
-    )
+    values = [{"value": 0, "name": "Off"}, *({"value": value, "name": theme.name} for value, theme in enumerate(THEMES, 1))]
+    values[1]["flags"] = 0x2
+    buildStatTable(font, [{"tag": "THME", "name": "Syntax theme", "values": values}])
 
 
 def isolate_feature_variations(font: TTFont) -> None:

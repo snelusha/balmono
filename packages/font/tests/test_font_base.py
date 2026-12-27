@@ -16,10 +16,10 @@ def test_prepared_font_has_balmono_names_and_no_layout_rules() -> None:
     assert "GPOS" not in font
 
 
-def test_light_and_dark_palettes() -> None:
+def test_light_and_dark_palettes_hold_every_theme() -> None:
     palettes = build_palettes()
 
-    assert tuple(theme.name for theme in THEMES) == ("github-light", "github-dark")
+    assert tuple(theme.name for theme in THEMES) == ("GitHub", "One Dark")
     assert palettes.version == 1
     assert palettes.paletteTypes == [
         ColorPaletteType.USABLE_WITH_LIGHT_BACKGROUND,
@@ -27,4 +27,6 @@ def test_light_and_dark_palettes() -> None:
     ]
     assert len(palettes.palettes) == 2
     light, dark = ([(color.red, color.green, color.blue) for color in palette] for palette in palettes.palettes)
+    assert len(light) == len(dark) == 10
     assert (light[0], dark[0]) == ((215, 58, 73), (255, 123, 114))
+    assert (light[5], dark[5]) == ((166, 38, 164), (198, 120, 221))

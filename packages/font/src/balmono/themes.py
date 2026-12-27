@@ -1,24 +1,25 @@
 from dataclasses import dataclass
 
-from fontTools.colorLib.builder import ColorPaletteType
-
 
 @dataclass(frozen=True)
 class Theme:
+    """Colors for keyword, string, comment, accent and function, in that order."""
+
     name: str
-    colors: tuple[str, ...]
-    palette_type: ColorPaletteType
+    light: tuple[str, ...]
+    dark: tuple[str, ...]
 
 
+# A theme's position is its THME value, counting from 1. THME=0 turns highlighting off.
 THEMES = (
     Theme(
-        "github-light",
-        ("d73a49", "032f62", "6a737d", "005cc5", "6f42c1"),
-        ColorPaletteType.USABLE_WITH_LIGHT_BACKGROUND,
+        "GitHub",
+        light=("d73a49", "032f62", "6a737d", "005cc5", "6f42c1"),
+        dark=("ff7b72", "a5d6ff", "8b949e", "79c0ff", "d2a8ff"),
     ),
     Theme(
-        "github-dark",
-        ("ff7b72", "a5d6ff", "8b949e", "79c0ff", "d2a8ff"),
-        ColorPaletteType.USABLE_WITH_DARK_BACKGROUND,
+        "One Dark",
+        light=("a626a4", "50a14f", "a0a1a7", "986801", "4078f2"),
+        dark=("c678dd", "98c379", "5c6370", "d19a66", "61afef"),
     ),
 )
