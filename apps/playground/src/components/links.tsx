@@ -16,9 +16,12 @@ export function DownloadLink({ format, url }: Download) {
       download
       onClick={() => track("font_downloaded", { format, source: "footer" })}
       aria-label={`Download ${format}`}
-      className={cn(buttonVariants({ variant: "link" }), "h-11 font-semibold")}
+      className={cn(
+        buttonVariants({ variant: "link" }),
+        "h-11 font-semibold uppercase"
+      )}
     >
-      {format}
+      [{format}]
     </a>
   )
 }

@@ -1,0 +1,7 @@
+# BalMono
+
+> BalMono is a font that colors Ballerina code by itself. No JavaScript, no extra markup.
+
+- [Integration skill](https://raw.githubusercontent.com/snelusha/balmono/main/skills/balmono/SKILL.md): step-by-step instructions for adding BalMono to a website
+- [README](https://raw.githubusercontent.com/snelusha/balmono/main/README.md): what it does, settings and limitations
+- [Releases](https://github.com/snelusha/balmono/releases): WOFF2 and TTF downloads with their license

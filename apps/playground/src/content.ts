@@ -8,6 +8,11 @@ export const site = {
     { format: "TTF", url: "/fonts/BalMono-Regular.ttf" },
   ],
   github: "https://github.com/snelusha/balmono",
+  agent: {
+    prompt:
+      "Add the BalMono font to this project for its Ballerina code. Follow the instructions at https://raw.githubusercontent.com/snelusha/balmono/main/skills/balmono/SKILL.md",
+    install: "npx skills add snelusha/balmono",
+  },
   author: { name: "snelusha", url: "https://github.com/snelusha" },
 }
 
