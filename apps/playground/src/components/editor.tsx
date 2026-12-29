@@ -1,4 +1,4 @@
-import { type FontSettings, PALETTES, THEMES } from "@/lib/palettes"
+import { type FontSettings, PALETTES, variationAxes } from "@/lib/palettes"
 
 type EditorProps = {
   code: string
@@ -7,7 +7,7 @@ type EditorProps = {
 }
 
 export function Editor({ code, onChange, settings }: EditorProps) {
-  const { theme, palette } = settings
+  const { palette } = settings
   const { background, ink } = PALETTES[palette]
   const lineCount = code.split("\n").length
   const lines = Array.from({ length: lineCount }, (_, i) => i + 1).join("\n")
@@ -43,7 +43,9 @@ export function Editor({ code, onChange, settings }: EditorProps) {
             className="absolute inset-0 size-full resize-none overflow-hidden p-6 selection:bg-[#54aeff59]"
             style={{
               fontPalette: palette,
-              fontVariationSettings: `"THME" ${THEMES[theme].axis}`,
+              fontVariationSettings: variationAxes(settings)
+                .map(({ tag, value }) => `${tag} ${value}`)
+                .join(", "),
               color: ink,
               caretColor: ink,
             }}

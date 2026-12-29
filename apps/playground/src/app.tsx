@@ -10,6 +10,7 @@ export default function App() {
   const [settings, setSettings] = useState<FontSettings>({
     theme: "github",
     palette: "light",
+    depth: 0,
   })
 
   return (

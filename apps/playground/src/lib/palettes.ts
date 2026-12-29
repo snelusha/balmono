@@ -11,4 +11,11 @@ export const PALETTES = {
 export type FontSettings = {
   theme: keyof typeof THEMES
   palette: keyof typeof PALETTES
+  depth: number
 }
+
+/** Depth changes the weight of colored text, so it does nothing without a theme. */
+export const variationAxes = ({ theme, depth }: FontSettings) => [
+  { tag: '"THME"', value: THEMES[theme].axis },
+  ...(theme === "off" || depth === 0 ? [] : [{ tag: '"DPTH"', value: depth }]),
+]

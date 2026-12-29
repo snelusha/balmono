@@ -64,7 +64,10 @@ Use the user's settings if they gave any. If the site has both light and dark mo
 | Setting        | Values                                        |
 | -------------- | --------------------------------------------- |
 | `"THME"`       | `0` off, `1` GitHub (default), `2` One Dark   |
+| `"DPTH"`       | `0` even weight (default) to `100` full depth |
 | `font-palette` | `light` or `dark`; both work with every theme |
+
+`"DPTH"` makes keywords, functions and types heavier and comments lighter. Add it after the theme, as in `"THME" 1, "DPTH" 100`. It does nothing when `"THME"` is `0`.
 
 To change single colors, use `@font-palette-values`.
 

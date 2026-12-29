@@ -67,6 +67,11 @@ function Usage({ settings }: { settings: FontSettings }) {
           it to 0 to turn highlighting off. It defaults to 1.
         </p>
         <p>
+          Set <Code>DPTH</Code> from 0 to 100 to vary the weight of the code:
+          keywords, functions and types get heavier, and comments get lighter.
+          It defaults to 0 and needs a color theme.
+        </p>
+        <p>
           Choose a <Code>light</Code> or <Code>dark</Code> palette with{" "}
           <Code>font-palette</Code>, or change single colors with{" "}
           <Code>@font-palette-values</Code>.

@@ -30,6 +30,14 @@ Choose a color theme with `THME`, or set it to `0` to turn highlighting off:
 | `1`    | GitHub (default) |
 | `2`    | One Dark         |
 
+Set `DPTH` from `0` (default) to `100` to vary the weight of the code as well: keywords, functions and types get heavier, and comments get lighter. Every character keeps its width. It needs a color theme, so it does nothing with `THME` at `0`:
+
+```css
+font-variation-settings:
+  "THME" 1,
+  "DPTH" 100;
+```
+
 Choose a light or dark palette with `font-palette: light` or `font-palette: dark`, or change single colors with `@font-palette-values`.
 
 ## Use it with an agent

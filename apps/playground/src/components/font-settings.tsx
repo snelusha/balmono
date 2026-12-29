@@ -6,6 +6,7 @@ import {
   SelectLabel,
   SelectTrigger,
 } from "@/components/ui/select"
+import { Slider } from "@/components/ui/slider"
 import { type FontSettings, PALETTES, THEMES } from "@/lib/palettes"
 import { settingsCss, toText } from "@/lib/usage-css"
 
@@ -74,6 +75,15 @@ export function FontSettingsPanel({
           value={settings.palette}
           onChange={(palette) => onChange({ ...settings, palette })}
         />
+        <div className="flex items-center justify-between gap-4">
+          <span className="font-semibold">Syntax depth</span>
+          <Slider
+            label="Syntax depth"
+            value={settings.depth}
+            disabled={settings.theme === "off"}
+            onChange={(depth) => onChange({ ...settings, depth })}
+          />
+        </div>
       </div>
 
       <div className="flex items-start justify-between gap-2 border-t border-line p-gutter">

@@ -1,5 +1,5 @@
 import { site } from "@/content"
-import { type FontSettings, THEMES } from "@/lib/palettes"
+import { type FontSettings, variationAxes } from "@/lib/palettes"
 
 export type Tone = "rule" | "property" | "string" | "selector"
 export type Token = string | [tone: Tone, text: string]
@@ -7,19 +7,20 @@ export type Token = string | [tone: Tone, text: string]
 export const toText = (tokens: Token[]) =>
   tokens.map((token) => (typeof token === "string" ? token : token[1])).join("")
 
-export function settingsCss(
-  { theme, palette }: FontSettings,
-  separator = ": "
-): Token[] {
+export function settingsCss(settings: FontSettings, separator = ": "): Token[] {
   const axis: Token[] = [
     ["property", "font-variation-settings"],
     separator,
-    ["string", '"THME"'],
-    ` ${THEMES[theme].axis};`,
+    ...variationAxes(settings).flatMap(({ tag, value }, i): Token[] => [
+      i ? ", " : "",
+      ["string", tag],
+      ` ${value}`,
+    ]),
+    ";",
   ]
-  return theme === "off"
+  return settings.theme === "off"
     ? axis
-    : [...axis, "\n", ["property", "font-palette"], `: ${palette};`]
+    : [...axis, "\n", ["property", "font-palette"], `: ${settings.palette};`]
 }
 
 export const agentPrompt = (settings: FontSettings) =>
