@@ -5,7 +5,7 @@
     "font:copy": {
       "dependsOn": ["^build"],
       "inputs": ["scripts/copy-font.ts"],
-      "outputs": ["public/fonts/*.woff2", "public/fonts/*.ttf"]
+      "outputs": ["public/fonts/*.woff2"]
     },
     "dev": {
       "dependsOn": ["font:copy"]
