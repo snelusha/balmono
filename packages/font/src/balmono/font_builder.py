@@ -64,21 +64,34 @@ def prepare_font(font: TTFont, config: BuildConfig) -> TTFont:
     return font
 
 
-def add_theme_axis(font: TTFont) -> None:
-    axis = Axis()
-    axis.axisTag = "THME"
-    axis.minValue, axis.defaultValue, axis.maxValue = 0, 1, len(THEMES)
-    axis.axisNameID = font["name"].addMultilingualName({"en": "Syntax theme"}, ttFont=font)
+def add_axes(font: TTFont) -> None:
+    themes = [{"value": 0, "name": "Off"}, *({"value": value, "name": theme.name} for value, theme in enumerate(THEMES, 1))]
+    themes[1]["flags"] = 0x2
+    depths = [{"value": 0, "name": "Flat", "flags": 0x2}, {"value": 100, "name": "Deep"}]
     font["fvar"] = newTable("fvar")
-    font["fvar"].axes = [axis]
-    # The axis swaps glyphs, never outlines, but renderers expect gvar beside fvar.
+    font["fvar"].axes = [
+        build_axis(font, "THME", "Syntax theme", (0, 1, len(THEMES))),
+        build_axis(font, "DPTH", "Syntax depth", (0, 0, 100)),
+    ]
     font["gvar"] = newTable("gvar")
     font["gvar"].version = 1
     font["gvar"].reserved = 0
     font["gvar"].variations = {}
-    values = [{"value": 0, "name": "Off"}, *({"value": value, "name": theme.name} for value, theme in enumerate(THEMES, 1))]
-    values[1]["flags"] = 0x2
-    buildStatTable(font, [{"tag": "THME", "name": "Syntax theme", "values": values}])
+    buildStatTable(
+        font,
+        [
+            {"tag": "THME", "name": "Syntax theme", "values": themes},
+            {"tag": "DPTH", "name": "Syntax depth", "values": depths},
+        ],
+    )
+
+
+def build_axis(font: TTFont, tag: str, name: str, limits: tuple[int, int, int]) -> Axis:
+    axis = Axis()
+    axis.axisTag = tag
+    axis.minValue, axis.defaultValue, axis.maxValue = limits
+    axis.axisNameID = font["name"].addMultilingualName({"en": name}, ttFont=font)
+    return axis
 
 
 def isolate_feature_variations(font: TTFont) -> None:

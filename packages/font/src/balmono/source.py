@@ -2,15 +2,23 @@ import hashlib
 
 from fontTools.ttLib import TTFont
 
-from balmono.config import BuildConfig
+from balmono.config import BuildConfig, Source
 
 
 def validate_source(config: BuildConfig) -> TTFont:
-    digest = hashlib.sha256(config.source_path.read_bytes()).hexdigest()
-    if digest != config.source_sha256:
+    return load(Source(config.source_path, config.source_sha256))
+
+
+def validate_depth_sources(config: BuildConfig) -> dict[str, TTFont]:
+    return {role: load(source) for role, source in config.depth_sources.items()}
+
+
+def load(source: Source) -> TTFont:
+    digest = hashlib.sha256(source.path.read_bytes()).hexdigest()
+    if digest != source.sha256:
         raise ValueError("source font checksum does not match pinned provenance")
 
-    font = TTFont(config.source_path)
+    font = TTFont(source.path)
     if "glyf" not in font:
         raise ValueError("source font must contain TrueType outlines")
 

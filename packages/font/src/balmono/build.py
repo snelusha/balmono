@@ -7,9 +7,10 @@ from fontTools.colorLib.builder import buildCOLR
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 from balmono.config import BuildConfig, CONFIG
-from balmono.font_builder import COLORED_ROLES, ROLES, add_theme_axis, build_palettes, isolate_feature_variations, prepare_font, role_glyph, theme_glyph
+from balmono.depth import add_depth_glyphs
+from balmono.font_builder import COLORED_ROLES, ROLES, add_axes, build_palettes, isolate_feature_variations, prepare_font, role_glyph, theme_glyph
 from balmono.rules import compile_rules
-from balmono.source import validate_source
+from balmono.source import validate_depth_sources, validate_source
 from balmono.themes import THEMES
 
 
@@ -30,6 +31,8 @@ def build_font(config: BuildConfig, output_directory: Path) -> FontArtifacts:
     for theme in range(2, len(THEMES) + 1):
         first_color = (theme - 1) * len(COLORED_ROLES)
         variants.update({theme_glyph(name, theme, role): (name, first_color + ROLES[role]) for role in COLORED_ROLES for name in base})
+    add_axes(font)
+    outlines = add_depth_glyphs(font, validate_depth_sources(config))
     order = list(font.getGlyphOrder())
     layers = {}
     for variant, (base_glyph, color) in variants.items():
@@ -37,11 +40,11 @@ def build_font(config: BuildConfig, output_directory: Path) -> FontArtifacts:
         font["hmtx"][variant] = font["hmtx"][base_glyph]
         order.append(variant)
         if color is not None:
-            layers[variant] = [(base_glyph, color)]
+            role = None if color == ROLES["foreground"] else COLORED_ROLES[color % len(COLORED_ROLES)]
+            layers[variant] = [(outlines.get((base_glyph, role), base_glyph), color)]
     font.setGlyphOrder(order)
     font["COLR"] = buildCOLR(layers, version=0)
     font["CPAL"] = build_palettes()
-    add_theme_axis(font)
     addOpenTypeFeaturesFromString(font, features)
     isolate_feature_variations(font)
     output_directory.mkdir(parents=True, exist_ok=True)

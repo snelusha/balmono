@@ -4,5 +4,23 @@
   "sourceUrl": "https://raw.githubusercontent.com/anomalyco/openmono/48620a383f080adc2c541dedcb052a36143f2c1b/fonts/OpenMono/ttf/OpenMono-Regular.ttf",
   "sha256": "bbda8a0991d8b6383c5c47dd4b77dbe7520bc8ccb4cf053958222bca2421be5b",
   "family": "OpenMono",
-  "attribution": "BalMono is a modified derivative of OpenMono."
+  "attribution": "BalMono is a modified derivative of OpenMono.",
+  "depthSources": [
+    {
+      "sourceUrl": "https://raw.githubusercontent.com/anomalyco/openmono/48620a383f080adc2c541dedcb052a36143f2c1b/fonts/OpenMono/ttf/OpenMono-Light.ttf",
+      "sha256": "86257cdee83af7305924051c51b79a9d73c7c09cb942a41429d89296ced3ab86"
+    },
+    {
+      "sourceUrl": "https://raw.githubusercontent.com/anomalyco/openmono/48620a383f080adc2c541dedcb052a36143f2c1b/fonts/OpenMono/ttf/OpenMono-Medium.ttf",
+      "sha256": "43f30eaee7a72d2c09597b88f972914948f5fbbff12707eebc2e88856f5ae7b7"
+    },
+    {
+      "sourceUrl": "https://raw.githubusercontent.com/anomalyco/openmono/48620a383f080adc2c541dedcb052a36143f2c1b/fonts/OpenMono/ttf/OpenMono-SemiBold.ttf",
+      "sha256": "fed7594185931abb3428365ff8e4c95636adc9bfd5140ee6a50334d6081e4fc9"
+    },
+    {
+      "sourceUrl": "https://raw.githubusercontent.com/anomalyco/openmono/48620a383f080adc2c541dedcb052a36143f2c1b/fonts/OpenMono/ttf/OpenMono-Bold.ttf",
+      "sha256": "a7ac8e6efbd3b408a406336d73afa5a260c741aa21fa08662f2b0831a59e591c"
+    }
+  ]
 }
