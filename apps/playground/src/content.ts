@@ -1,11 +1,13 @@
 import type { Block } from "@/lib/blocks"
 
+const releases = "https://github.com/snelusha/balmono/releases/latest/download"
+
 export const site = {
   name: "balmono",
   headline: ["Ballerina syntax,", "baked into a font."],
   downloads: [
-    { format: "WOFF2", url: "/fonts/BalMono-Regular.woff2" },
-    { format: "TTF", url: "/fonts/BalMono-Regular.ttf" },
+    { format: "WOFF2", url: `${releases}/BalMono-Regular.woff2` },
+    { format: "TTF", url: `${releases}/BalMono-Regular.ttf` },
   ],
   github: "https://github.com/snelusha/balmono",
   agent: {
